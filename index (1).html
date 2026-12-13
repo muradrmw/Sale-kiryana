@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E3B34"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kiryana System"><link rel="manifest" id="mf"><link rel="apple-touch-icon" id="ati"><title>Kiryana & General Store Complete Management System – Abbottabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0E3B34;--g2:#14564b;--y:#F2B705;--r:#D1342F;--bg:#F6F7F2;--c:#fff;--t:#16241f;--m:#5d6b66;--l:#dfe5de}
+*{box-sizing:border-box;margin:0}
+body{font-family:Hind,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+section{padding:44px 18px;max-width:900px;margin:auto}
+h2{font-size:27px;margin-bottom:6px}.sub{color:var(--m);margin-bottom:22px}
+.hero{background:var(--g);color:#fff;padding:36px 18px 48px;text-align:center}
+.hero .in{max-width:760px;margin:auto}
+.dist{display:inline-block;background:var(--y);color:#2b2100;font-weight:600;padding:5px 16px;border-radius:30px;font-size:14px}
+.hero h1{font-size:34px;margin:16px 0 10px}.hero p{opacity:.88;max-width:560px;margin:auto}
+.seat{margin:24px auto 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;max-width:420px}
+.seat b{font-family:'Bricolage Grotesque';font-size:46px;color:var(--y);display:block;line-height:1}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-radius:9px;transition:width .6s}
+.btn{display:inline-block;background:var(--y);color:#2b2100;font-weight:600;padding:12px 26px;border-radius:12px;border:0;font:600 16px Hind;cursor:pointer;text-decoration:none;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.f{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:16px;display:flex;gap:12px}
+.f span{font-size:26px}.f h3{font-size:17px;margin-bottom:2px}.f p{color:var(--m);font-size:14.5px}
+.why{background:var(--g);color:#fff;max-width:none}.why>div{max-width:900px;margin:auto}
+.why .sub{color:#b7cdc7}.why .f{background:var(--g2);border-color:#1f6a5d}.why .f p{color:#c4d8d3}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--l);background:var(--c)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{padding:11px 12px;text-align:center;border-bottom:1px solid var(--l)}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+th{background:#eef2ec;font-family:'Bricolage Grotesque'}th.us{background:var(--g);color:var(--y)}td.us{background:#fff8dc;font-weight:600}
+.psy{display:grid;gap:12px}
+.p{background:var(--c);border-left:5px solid var(--y);border-radius:12px;padding:15px 16px}
+.p h3{font-size:17px}.p p{color:var(--m);font-size:15px}
+.price{background:linear-gradient(135deg,var(--y),#ffd54a);border-radius:20px;padding:26px 20px;text-align:center;color:#2b2100}
+.price h2{font-size:30px}.price s{opacity:.6}
+/* manager */
+.mgr{background:var(--c);border:1px solid var(--l);border-radius:20px;padding:16px;box-shadow:0 8px 30px rgba(14,59,52,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.ic{background:#eef2ec;border:0;border-radius:10px;padding:8px 11px;cursor:pointer;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tab{border:2px solid var(--l);background:#fff;border-radius:12px;padding:10px 4px;font:600 14px Hind;cursor:pointer;color:var(--t)}
+.tab small{display:block;font-weight:500;color:var(--m)}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g)}.tab.on small{color:var(--y)}
+.card{border:1px solid var(--l);border-radius:14px;padding:13px;margin-bottom:10px;background:#fcfdfb}
+.card h3{font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.row{font-size:14.5px;color:var(--m);word-break:break-all}.row b{color:var(--t);font-weight:600}
+.act{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}.card.open .act{display:flex}
+.sm{border:0;border-radius:9px;padding:7px 12px;font:600 13px Hind;cursor:pointer;background:#eef2ec}
+.sm.e{background:#e2eefc}.sm.d{background:#fde3e1;color:var(--r)}.sm.g{background:#dff3e4;color:#1a6b34}
+.tg{background:none;border:0;cursor:pointer;font-size:18px;color:var(--m)}
+.mask{letter-spacing:2px}
+.empty{text-align:center;color:var(--m);padding:26px 8px}
+.modal{position:fixed;inset:0;background:rgba(10,25,21,.6);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:0}
+.modal.on{display:flex}
+.box{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:92vh;overflow:auto}
+@media(min-width:560px){.modal{align-items:center}.box{border-radius:20px}}
+label{display:block;font-size:13.5px;font-weight:600;margin:10px 0 3px}
+input,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--l);border-radius:10px;font:16px Hind;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--y);border-color:var(--y)}
+.pin{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.pin input{width:54px;height:60px;text-align:center;font-size:26px;padding:0}
+.err{color:var(--r);font-size:14px;text-align:center;min-height:20px}
+.note{background:#fff3cd;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:30px;display:none;z-index:20;font-size:14px}
+footer{text-align:center;color:var(--m);padding:26px 14px;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+ <span class="dist">📍 District Abbottabad</span>
+ <h1>🛒 Kiryana & General Store<br>Complete Management System</h1>
+ <p>Khata, billing, stock aur profit ka hisaab, sab kuch aik app mein. Ab register aur copy ka jhanjhat khatam.</p>
+ <div class="seat"><span style="font-size:14px">🔥 Sirf 100 dukaandaron ke liye</span><b id="seatNum">100</b><span style="font-size:14px">seats baaqi hain</span>
+ <div class="bar"><i id="seatBar" style="width:100%"></i></div></div>
+ <a class="btn" href="#order">🔒 Apni seat pakkay karein</a> <button class="btn" id="inst" style="display:none;background:#fff;color:var(--g)">📲 App install karein</button><p id="iosTip" style="display:none;font-size:13.5px;margin-top:12px;opacity:.9">iPhone par: Safari mein Share ⬆️ dabayein, phir "Add to Home Screen" chunein.</p>
+</div></header>
+
+<section>
+ <h2>✨ Is software mein kya kya hai</h2><p class="sub">Dukaan ke rozana ke har kaam ke liye features.</p>
+ <div class="grid">
+  <div class="f"><span>📒</span><div><h3>Smart Udhaar Khata</h3><p>Har customer ka khata, kitna udhaar, kab diya, kab wapas aaya. Ek click mein poora hisaab.</p></div></div>
+  <div class="f"><span>🧾</span><div><h3>Tez Billing</h3><p>Chand second mein bill banayein, print karein ya WhatsApp par bhej dein.</p></div></div>
+  <div class="f"><span>📦</span><div><h3>Stock Management</h3><p>Kaunsa saaman kitna bacha hai, kam hone par alert milta hai.</p></div></div>
+  <div class="f"><span>💰</span><div><h3>Profit & Loss</h3><p>Rozana, hafta-war aur mahana munafa saaf nazar aata hai.</p></div></div>
+  <div class="f"><span>🏭</span><div><h3>Supplier Hisaab</h3><p>Distributors ka udhaar aur payments ka record ek jagah.</p></div></div>
+  <div class="f"><span>📲</span><div><h3>Mobile App</h3><p>Phone mein install karein, chalta hai bina kisi bhaari computer ke.</p></div></div>
+  <div class="f"><span>🔐</span><div><h3>PIN Lock</h3><p>Aap ka data 4-digit PIN se mehfooz, sirf aap dekh sakte hain.</p></div></div>
+  <div class="f"><span>☁️</span><div><h3>Cloud Backup</h3><p>Data online save hota hai. Phone kharab ho jaye tab bhi hisaab nahi jaata.</p></div></div>
+ </div>
+</section>
+
+<div class="why"><section>
+ <h2>🎯 Ye software kyun lena chahiye?</h2><p class="sub">Aaj ke dukaandar ke 5 sab se bade masle, aur unka hal.</p>
+ <div class="grid">
+  <div class="f"><span>😰</span><div><h3>Udhaar bhool jaana</h3><p>Copy ka paper gum ya kharab ho jata hai. Yahan har rupee ka record mehfooz.</p></div></div>
+  <div class="f"><span>⏳</span><div><h3>Waqt ki bachat</h3><p>Hisaab mein ghanton ki jagah seconds lagte hain.</p></div></div>
+  <div class="f"><span>📉</span><div><h3>Chhupa hua nuqsaan</h3><p>Pata chalta hai kaunsa saaman chal raha hai aur kaunsa paisa phansa raha hai.</p></div></div>
+  <div class="f"><span>🤝</span><div><h3>Customer ka bharosa</h3><p>Saaf bill aur saaf khata, jhagray khatam.</p></div></div>
+  <div class="f"><span>📈</span><div><h3>Karobar ki growth</h3><p>Jab hisaab saaf ho, to faisle sahi hotay hain aur munafa barhta hai.</p></div></div>
+ </div>
+</section></div>
+
+<section>
+ <h2>🏆 Baaqi apps se muqabla</h2><p class="sub">Ye sab se behtar kyun hai, khud dekh lein.</p>
+ <div class="tw"><table>
+  <tr><th>Feature</th><th class="us">Hamara System</th><th>Monthly Apps</th><th>Copy / Register</th></tr>
+  <tr><td>Payment</td><td class="us">✅ Sirf 1 dafa</td><td>❌ Har mahine</td><td>✅ Free</td></tr>
+  <tr><td>Hidden charges</td><td class="us">✅ Koi nahi</td><td>❌ Hain</td><td>✅ Nahi</td></tr>
+  <tr><td>Roman Urdu / Urdu</td><td class="us">✅ Haan</td><td>❌ Aksar English</td><td>✅ Haan</td></tr>
+  <tr><td>Udhaar khata</td><td class="us">✅ Smart</td><td>⚠️ Limited</td><td>⚠️ Haath se</td></tr>
+  <tr><td>Billing + Stock</td><td class="us">✅ Dono</td><td>⚠️ Plan par</td><td>❌ Nahi</td></tr>
+  <tr><td>Cloud backup</td><td class="us">✅ Haan</td><td>✅ Haan</td><td>❌ Gum ho sakta hai</td></tr>
+  <tr><td>PIN security</td><td class="us">✅ Haan</td><td>⚠️ Kuch mein</td><td>❌ Nahi</td></tr>
+  <tr><td>Local support</td><td class="us">✅ Abbottabad mein</td><td>❌ Online only</td><td>—</td></tr>
+ </table></div>
+</section>
+
+<section style="padding-top:0">
+ <h2>🧠 Soch samajh kar faisla karein</h2><p class="sub">Ye 5 baatein aap ke faide ki hain.</p>
+ <div class="psy">
+  <div class="p"><h3>⏰ Sirf 100 seats</h3><p>Seats khatam hone ke baad dobara ye offer nahi milega. Jo pehle aaya wo faide mein raha.</p></div>
+  <div class="p"><h3>💸 Ek dafa payment, umar bhar istemal</h3><p>Monthly app 3 saal mein jitna leti hai, uske muqable mein ye aik hi baar ki raqam hai. Mahine ka bojh khatam.</p></div>
+  <div class="p"><h3>📉 Nuqsaan ka hisaab</h3><p>Har mahine kuch udhaar bhool jaana ya stock ka andaza ghalat hona, saal mein is software ki qeemat se zyada nuqsaan kar deta hai.</p></div>
+  <div class="p"><h3>👥 Doosray dukaandar pehle hi shamil hain</h3><p>Aap ke ilaqay ke dukaandar jab digital hotay hain to un ke customers bhi unhi ke paas jaate hain. Peeche na rahein.</p></div>
+  <div class="p"><h3>🛡️ Koi risk nahi</h3><p>Pehle demo dekhein, samjhein, phir faisla karein. Aap ke data par sirf aap ka haq hai.</p></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="price"><h2>🎁 One-Time Payment Plan</h2>
+ <p style="margin:8px 0">Na monthly fees, na yearly renewal.</p>
+ <p style="font-size:18px"><s>Asal qeemat: Rs 1,00,000</s></p>
+ <p style="font-family:'Bricolage Grotesque';font-size:44px;font-weight:800;line-height:1.1;margin:6px 0">Rs 20,000</p>
+ <p style="font-weight:600">🔥 80% special discount, sirf pehli 100 seats ke liye</p>
+ <p style="font-size:15px;margin-top:8px">Pehle aao, pehle pao. Business ko smart karein taake grow karna aasan ho.</p>
+ <a class="btn" style="background:var(--g);color:#fff" href="#order">Apni seat pakki karein</a></div>
+</section>
+
+<section id="order">
+ <h2>📋 Orders Manager</h2><p class="sub">Sirf admin ke liye (PIN lock).</p>
+ <div class="mgr" id="mgr"></div>
+</section>
+<footer>© Kiryana & General Store Management System · District Abbottabad</footer>
+
+<!-- Modals -->
+<div class="modal" id="pinM"><div class="box">
+ <h3 id="pinT">🔒 PIN dalein</h3><p class="sub" id="pinS" style="margin:4px 0 0"></p>
+ <div class="pin" id="pinBoxes"></div><div class="err" id="pinE"></div>
+ <button class="btn" style="width:100%;margin:0" id="pinB">Unlock</button>
+ <button class="sm" style="width:100%;margin-top:8px;padding:10px" onclick="closeM('pinM')">Band karein</button>
+</div></div>
+<div class="modal" id="formM"><div class="box"><h3 id="fT"></h3><div id="fF"></div><div class="err" id="fE"></div>
+ <button class="btn" style="width:100%;margin:8px 0 0" id="fS">Save karein</button>
+ <button class="sm" style="width:100%;margin-top:8px;padding:10px" onclick="closeM('formM')">Cancel</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js"></script>
+<script>
+/* ====== FIREBASE CONFIG: apni Firebase console wali values yahan paste karein ====== */
+const FB={apiKey:"AIzaSyDmftgyWJxqfj7H0PiLuQfqjQc8TrKLEgY",authDomain:"sale-9bd5d.firebaseapp.com",projectId:"sale-9bd5d",storageBucket:"sale-9bd5d.firebasestorage.app",messagingSenderId:"322862314139",appId:"1:322862314139:web:b133622c9d634fbf210c3e"};
+const MAX=100;
+const $=id=>document.getElementById(id);
+let orders=[],tab='new',pinHash=null,unlocked=sessionStorage.getItem('u')==='1',shown={};
+const USE_FB=!!FB.apiKey;let db,pinReady=!USE_FB;
+const LS={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---- data layer ---- */
+if(USE_FB){
+ firebase.initializeApp(FB);db=firebase.firestore();
+ db.collection('orders').onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));refresh()},e=>toast('Firestore error: '+e.code));
+ db.doc('settings/pin').onSnapshot(s=>{pinHash=s.exists?s.data().h:null;pinReady=true;refresh()},e=>toast('Firestore error: '+e.code));
+}else{
+ orders=LS.g('orders')||[];pinHash=LS.g('pin');
+}
+async function save(o){
+ if(USE_FB){const{id,...d}=o;if(id)await db.collection('orders').doc(id).set(d);else await db.collection('orders').add(d)}
+ else{if(!o.id)o.id='x'+Date.now();const i=orders.findIndex(x=>x.id===o.id);i<0?orders.push(o):orders[i]=o;LS.s('orders',orders);refresh()}
+}
+async function del(id){
+ if(USE_FB)await db.collection('orders').doc(id).delete();else{orders=orders.filter(x=>x.id!==id);LS.s('orders',orders);refresh()}
+}
+async function setPin(h){pinHash=h;if(USE_FB)await db.doc('settings/pin').set({h});else LS.s('pin',h)}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kiryana'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+/* ---- seats ---- */
+function seats(){const left=Math.max(0,MAX-orders.length);$('seatNum').textContent=left;$('seatBar').style.width=left+'%'}
+const cnt=s=>orders.filter(o=>o.status===s).length;
+
+/* ---- UI ---- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function refresh(){seats();render()}
+function render(){
+ const m=$('mgr');
+ if(!unlocked){m.innerHTML=`<div class="empty">🔒<br>Ye hissa PIN se mehfooz hai.<br><button class="btn" onclick="askPin()">${pinHash?'PIN se kholein':'PIN set karein'}</button></div>`;return}
+ const list=orders.filter(o=>o.status===tab);
+ m.innerHTML=`${USE_FB?'':'<div class="note">⚠️ Firebase config khali hai, abhi data sirf is phone ke browser mein save ho raha hai. Firestore ke liye file ke upar FB mein keys paste karein.</div>'}
+ <div class="top"><b>Seats: ${orders.length}/${MAX} use · ${Math.max(0,MAX-orders.length)} baaqi</b>
+ <span><button class="ic" title="PIN badlein" onclick="changePin()">⚙️</button> <button class="ic" title="Lock" onclick="lock()">🔒</button></span></div>
+ <div class="tabs">
+  ${[['done','✅ Already Done'],['pending','⏳ Pending Order'],['new','🆕 New Order']].map(([k,l])=>`<button class="tab ${tab===k?'on':''}" onclick="tab='${k}';render()">${l}<small>${cnt(k)}</small></button>`).join('')}
+ </div>
+ <button class="btn" style="width:100%;margin:0 0 12px" onclick="openForm()">➕ ${tab==='done'?'Done':tab==='pending'?'Pending':'New'} order add karein</button>
+ ${list.length?list.map(card).join(''):'<div class="empty">Abhi koi record nahi. Upar se add karein.</div>'}`;
+}
+function card(o){
+ const pw=o.status!=='done'?`<div class="row">🔑 Password: <b class="mask" id="pw${o.id}">${shown[o.id]?esc(o.password):'••••••••'}</b> <button class="tg" onclick="shown['${o.id}']=!shown['${o.id}'];render()">${shown[o.id]?'🙈':'👁️'}</button></div>`:'';
+ const mv=o.status==='new'?`<button class="sm g" onclick="move('${o.id}','pending')">➡️ Pending mein</button>`:o.status==='pending'?`<button class="sm g" onclick="move('${o.id}','done')">✅ Done karein</button>`:'';
+ return`<div class="card" id="c${o.id}">
+ <h3>🏪 ${esc(o.shop)}<button class="tg" title="Options" onclick="$('c${o.id}').classList.toggle('open')">⋯</button></h3>
+ <div class="row">📧 Gmail: <b>${esc(o.gmail)}</b></div>${pw}
+ <div class="row">💵 ${o.status==='done'?'Price':'Deal price'}: <b>${esc(o.price)}</b></div>
+ ${o.status==='done'?`<div class="row">📅 Done date: <b>${esc(o.date)}</b></div><div class="row">📝 Remarks: <b>${esc(o.remarks||'-')}</b></div>`:`<div class="row">🚚 Deliver date: <b>${esc(o.date)}</b></div>`}
+ <div class="act">${mv}<button class="sm e" onclick="openForm('${o.id}')">✏️ Edit</button><button class="sm d" onclick="rm('${o.id}')">🗑️ Delete</button></div></div>`;
+}
+async function move(id,st){const o=orders.find(x=>x.id===id);const n={...o,status:st};if(st==='done')n.date=new Date().toISOString().slice(0,10);await save(n);toast(st==='done'?'Done mein chala gaya ✅':'Pending mein chala gaya');if(st==='done')openForm(id,n)}
+function rm(id){if(confirm('Ye record hamesha ke liye delete ho jaye ga. Pakka?')){del(id);toast('Delete ho gaya')}}
+
+/* form */
+let editId=null;
+function openForm(id,over){
+ editId=id||null;const o=over||(id?orders.find(x=>x.id===id):{});const st=o.status||tab;
+ if(!id&&orders.length>=MAX){toast('100 seats poori ho chuki hain');return}
+ const f=(i,l,v,t='text')=>`<label>${l}</label><input id="${i}" type="${t}" value="${esc(v||'')}">`;
+ $('fT').textContent=(id?'✏️ Edit: ':'➕ ')+({done:'Already Done',pending:'Pending Order',new:'New Order'}[st]);
+ $('fF').innerHTML=f('fs','Shop name',o.shop)+f('fg','Gmail',o.gmail,'email')+(st!=='done'?f('fp','Password',o.password):'')+
+  f('fpr',st==='done'?'Price':'Deal price',o.price)+f('fd',st==='done'?'Done date':'Deliver date',o.date||new Date().toISOString().slice(0,10),'date')+
+  (st==='done'?`<label>Remarks</label><textarea id="fr" rows="2">${esc(o.remarks||'')}</textarea>`:'');
+ $('fE').textContent='';$('fS').onclick=async()=>{
+  const n={...o,status:st,shop:$('fs').value.trim(),gmail:$('fg').value.trim(),price:$('fpr').value.trim(),date:$('fd').value};
+  if(st!=='done')n.password=$('fp').value;else n.remarks=$('fr').value.trim();
+  if(!n.shop||!n.gmail||!n.price){$('fE').textContent='Shop name, Gmail aur price zaroori hain.';return}
+  if(editId)n.id=editId;else delete n.id;
+  await save(n);closeM('formM');toast('Save ho gaya ✅')};
+ $('formM').classList.add('on');
+}
+function closeM(i){$(i).classList.remove('on')}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2400)}
+
+/* PIN */
+let pinMode='unlock',oldOk=false,tmp='';
+function boxes(){$('pinBoxes').innerHTML=[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" type="password" data-i="${i}">`).join('');
+ const bs=[...$('pinBoxes').children];bs.forEach((b,i)=>{b.oninput=()=>{b.value=b.value.replace(/\D/g,'');if(b.value&&bs[i+1])bs[i+1].focus()};b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&bs[i-1])bs[i-1].focus();if(e.key==='Enter')$('pinB').click()}});bs[0].focus()}
+const val=()=>[...$('pinBoxes').children].map(b=>b.value).join('');
+function showPin(t,s,b){$('pinT').textContent=t;$('pinS').textContent=s;$('pinB').textContent=b;$('pinE').textContent='';$('pinM').classList.add('on');boxes()}
+function askPin(){if(!pinReady){toast('Thora intezar karein, data load ho raha hai...');return}
+ pinMode=pinHash?'unlock':'set1';pinHash?showPin('🔒 PIN dalein','Admin panel kholne ke liye','Unlock'):showPin('🆕 PIN set karein','4 digit ka PIN chunein (sirf aik dafa)','Aagay')}
+function changePin(){pinMode='old';showPin('⚙️ PIN badlein','Pehle purana PIN dalein','Aagay')}
+function lock(){unlocked=false;sessionStorage.removeItem('u');render()}
+$('pinB').onclick=async()=>{
+ const v=val();if(v.length!==4){$('pinE').textContent='4 digit poore karein.';return}
+ if(pinMode==='unlock'||pinMode==='old'){
+  if(await sha(v)!==pinHash){$('pinE').textContent='Ghalat PIN.';boxes();return}
+  if(pinMode==='unlock'){unlocked=true;sessionStorage.setItem('u','1');closeM('pinM');render()}else{pinMode='set1';showPin('🆕 Naya PIN','Naya 4 digit PIN dalein','Aagay')}
+ }else if(pinMode==='set1'){tmp=v;pinMode='set2';showPin('🔁 PIN dobara dalein','Tasdeeq ke liye wahi PIN dobara','Save')}
+ else{if(v!==tmp){$('pinE').textContent='PIN match nahi hua.';pinMode='set1';showPin('🆕 PIN set karein','Dobara shuru karein','Aagay');return}
+  await setPin(await sha(v));unlocked=true;sessionStorage.setItem('u','1');closeM('pinM');render();toast('PIN save ho gaya 🔐')}
+};
+/* ---- PWA install ---- */
+(function(){
+ function icon(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#0E3B34';x.fillRect(0,0,n,n);x.fillStyle='#F2B705';x.font='bold '+n*.42+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('KS',n/2,n/2+n*.03);return c.toDataURL('image/png')}
+ const i192=icon(192),i512=icon(512);$('ati').href=i192;
+ const base=location.href.split('#')[0];
+ const mf={name:'Kiryana & General Store System',short_name:'Kiryana System',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',background_color:'#0E3B34',theme_color:'#0E3B34',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+ $('mf').href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));
+ let ev=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!standalone)$('inst').style.display='inline-block'});
+ $('inst').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('inst').style.display='none'};
+ addEventListener('appinstalled',()=>{$('inst').style.display='none';toast('App install ho gayi ✅')});
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosTip').style.display='block';
+})();
+refresh();
+</script>
+</body>
+</html>
